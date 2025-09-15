@@ -6,9 +6,10 @@ public class TestThread1 {
     public static void main(String[] args) {
         Compte compte =  new Compte();
         Thread t0,t1,t2;
-        t0 = new Thread1("riri",compte,0);
-        t1 = new Thread1("fifi",compte,1);
-        t2 = new Thread1("loulou",compte,2);
+        ThreadGroup groupe = new ThreadGroup("neveux de Donal duck");
+        t0 = new Thread1(groupe,"riri",compte,0);
+        t1 = new Thread1(groupe, "fifi",compte,1);
+        t2 = new Thread1(groupe, "loulou",compte,2);
 
         System.out.println("avant de lancer les threads");
 
@@ -16,6 +17,7 @@ public class TestThread1 {
         t0.start();
         t1.start();
         t2.start();
+        
 
         int c;
 
@@ -25,9 +27,7 @@ public class TestThread1 {
             throw new RuntimeException(e);
         }
 
-        t0.interrupt();
-        t1.interrupt();
-        t2.interrupt();
+        groupe.interrupt();
 
             try {
                 t0.join(); // main est bloqué en attendant que t0 s'arrête

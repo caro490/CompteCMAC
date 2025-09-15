@@ -6,12 +6,13 @@ public class Thread1 extends Thread{
 
     /**
      *
+     * @param groupe
      * @param name
      * @param compte
-     * @param i tel que 0 <= i <= 2
+     * @param i      tel que 0 <= i <= 2
      */
-    public Thread1(String name,Compte compte, int i){
-        super(name);
+    public Thread1(ThreadGroup groupe, String name, Compte compte, int i){
+        super(groupe,name);
         this.compte = compte;
         this.i = i;
 
