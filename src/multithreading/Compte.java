@@ -4,8 +4,9 @@ import java.util.Arrays;
 
 public class Compte {
     public int [] t;
-    public Compte(){
-        this.t = new int[]{0, 0, 0};
+    public int tempo;
+    public Compte(int a, int b, int c, int d){
+        this.t = new int[]{a,b,c,d};
     }
 
     @Override

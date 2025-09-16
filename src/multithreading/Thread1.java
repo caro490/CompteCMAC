@@ -2,7 +2,7 @@ package multithreading;
 
 public class Thread1 extends Thread{
     public Compte compte;
-    int i;
+    int i,j;
 
     /**
      *
@@ -11,23 +11,27 @@ public class Thread1 extends Thread{
      * @param compte
      * @param i      tel que 0 <= i <= 2
      */
-    public Thread1(ThreadGroup groupe, String name, Compte compte, int i){
+    public Thread1(ThreadGroup groupe, String name, Compte compte, int i,int j ){
         super(groupe,name);
         this.compte = compte;
         this.i = i;
-
+        this.j = j;
     }
 
     @Override
     public void run() {
-        int j = 0;
+        int k = 0;
         try {
-            while (!this.isInterrupted()){
-                this.compte.t[i]++;
-                System.out.println(this.getName() + " accède au compte pour la " + j +"ème fois");
-                System.out.println("après l'accès, " + this.compte);
+            while (k < 5){
+                this.compte.tempo = this.compte.t[i];
                 Thread.sleep(5); // si interrupt pdt le sleep il se réveille immédiatement et lève l'exception
-                j++;
+                this.compte.t[i] = this.compte.t[j];
+                this.compte.t[j] = this.compte.tempo;
+
+                System.out.println(this.getName() + " accède au compte pour la " + k +"ème fois");
+                System.out.println("après l'accès, " + this.compte);
+
+                k++;
             }
         } catch (InterruptedException e) {
             /* Rien à faire */
